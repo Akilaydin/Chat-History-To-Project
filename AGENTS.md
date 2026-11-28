@@ -120,3 +120,9 @@ For behavior changes:
 - run `git diff --check`.
 
 For packaging/CLI changes, also run a CLI smoke test or `uv build` when relevant.
+
+## CI/CD storage policy
+
+- Do not use GitHub Actions workflow artifacts (`actions/upload-artifact`, `actions/download-artifact`, or equivalent uploads) for routine builds, tests, diagnostics, or releases. Keep temporary files on the runner; use job logs and step summaries for diagnostics.
+- Build, test, sign and publish the actual distribution files directly to the intended release destination from the same job when possible. Preserve all existing tests, signing and release verification. Do not store redundant copies in Actions.
+- If cross-job file transfer is genuinely required and cannot be safely eliminated, explain the need and obtain the owner's approval before introducing an artifact upload. Do not add it as a default. Dependency caches are separate; preserve useful caches and avoid unnecessary storage.
